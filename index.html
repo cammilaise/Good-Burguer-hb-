@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOD BURGUER - Hamburgueria Artesanal</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-area">
+                    <img src="logo2 - Copia.png" alt="GOOD BURGUER" class="logo-img">
+                </div>
+                <h1>GOOD BURGUER</h1>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#promocoes">Promoções</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-pedido" id="btn-abrir-carrinho">
+                    🛒 Carrinho (<span id="contador-carrinho">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Mais que uma Mordida, Uma História!</h1>
+                <p class="hero-subtitle">Hamburgueres 100% artesanais com ingredientes selecionados, molhos exclusivos e o verdadeiro sabor do melhor que o artesal tem para oferecer.</p>
+                <div class="hero-buttons">
+                    <a href="#cardapio" class="btn btn-primary">Ver Cardápio</a>
+                    <a href="#cardapio" class="btn btn-secondary">Fazer Pedido</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="combo familia.jpeg" alt="Hamburguer Artesanal" class="burger-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOÇÕES -->
+    <section class="promocoes" id="promocoes">
+        <div class="container">
+            <h2 class="section-title">🔥 Promoções Imperdíveis!</h2>
+            <p class="section-subtitle">Aproveite nossas ofertas especiais por tempo limitado</p>
+            <div class="promocao-grid">
+                <div class="promocao-card card-destaque">
+                    <div class="tag-desconto">35% OFF</div>
+                    <img src="combo  casal.jpeg" alt="Combo Casal" class="promocao-img">
+                    <h3 class="promocao-title">Combo Casal Good Burguer</h3>
+                    <p class="promocao-description">2 Smash Cheddar + Porção de Batata Completa + 1 Refri 2L. Perfeito para um jantar a dois!</p>
+                    <div class="promocao-precos">
+                        <span class="preco-antigo">De R$ 169,99</span>
+                        <span class="preco-novo">Por R$ 138,00</span>
+                    </div>
+                    <button class="btn btn-promocao" onclick="abrirModal(17)">Eu quero essa oferta!</button>
+                </div>
+                <div class="promocao-card">
+                    <div class="tag-desconto">25% OFF</div>
+                    <img src="smash cheddar.jpeg" alt="Smash Cheddar" class="promocao-img">
+                    <h3 class="promocao-title">Smash Cheddar Promo</h3>
+                    <p class="promocao-description">Nosso smash mais pedido com bacon, cheddar cremoso e maionese caseira. Imperdível!</p>
+                    <div class="promocao-precos">
+                        <span class="preco-antigo">De R$ 38,99</span>
+                        <span class="preco-novo">Por R$ 28,00</span>
+                    </div>
+                    <button class="btn btn-promocao" onclick="abrirModal(2)">Aproveitar</button>
+                </div>
+                <div class="promocao-card">
+                    <div class="tag-desconto">40% OFF</div>
+                    <img src="combo familia.jpeg" alt="Combo Família" class="promocao-img">
+                    <h3 class="promocao-title">Combo Família Good Burguer</h3>
+                    <p class="promocao-description">4 Smash Simples + Porção de Batata com Frango + 2 Refris 2L. Para toda a família!</p>
+                    <div class="promocao-precos">
+                        <span class="preco-antigo">De R$ 279,99</span>
+                        <span class="preco-novo">Por R$ 232,00</span>
+                    </div>
+                    <button class="btn btn-promocao" onclick="abrirModal(21)">Aproveitar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Seção Cardápio -->
+<section class="cardapio" id="cardapio">
+    <div class="container">
+        <h2 class="section-title">🍔 Nosso Cardápio</h2>
+        <p class="section-subtitle">Todos os nossos produtos são 100% artesanais!</p>
+
+        <div class="filtros-cardapio">
+            <button class="filtro-btn active" data-categoria="todos">Todos</button>
+            <button class="filtro-btn" data-categoria="smash">Smash Burgers</button>
+            <button class="filtro-btn" data-categoria="gb">GB Artesanal</button>
+            <button class="filtro-btn" data-categoria="tradicional">Tradicional</button>
+            <button class="filtro-btn" data-categoria="combos">Combos</button>
+            <button class="filtro-btn" data-categoria="bebidas">Bebidas</button>
+        </div>
+
+        <div class="grid-cardapio" id="grid-cardapio">
+            <!-- Smash Burgers Artesanal (1-7) -->
+            <div class="card-hamburguer" data-categoria="smash">
+                <div class="card-imagem-container">
+                    <img src="smash simples.jpeg" alt="Smash Simples" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Smash Burger</span>
+                    <h3 class="card-nome">Smash Simples</h3>
+                    <p class="card-descricao">Pão, carne de 90g, cheddar cremoso e maionese.</p>
+                    <div class="card-preco">R$ 21,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(1)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="smash">
+                <div class="card-imagem-container">
+                    <img src="smash cheddar.jpeg" alt="Smash Cheddar" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Smash Burger</span>
+                    <h3 class="card-nome">Smash Cheddar</h3>
+                    <p class="card-descricao">Pão, carne de 90g, bacon, cheddar cremoso, alface, tomate e maionese.</p>
+                    <div class="card-preco">R$ 28,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(2)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="smash">
+                <div class="card-imagem-container">
+                    <img src="smash catupiry.jpeg" alt="Smash Catupiry" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Smash Burger</span>
+                    <h3 class="card-nome">Smash Catupiry</h3>
+                    <p class="card-descricao">Pão, carne de 90g, bacon, catupiry cremoso, alface, tomate e maionese.</p>
+                    <div class="card-preco">R$ 28,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(3)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="smash">
+                <div class="card-imagem-container">
+                    <img src="smash salada.jpeg" alt="Smash Salada" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Smash Burger</span>
+                    <h3 class="card-nome">Smash Salada</h3>
+                    <p class="card-descricao">Pão, carne de 90g, cheddar cremoso, calabresa, maionese, alface e tomate.</p>
+                    <div class="card-preco">R$ 23,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(4)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="smash">
+                <div class="card-imagem-container">
+                    <img src="smash duplo.jpeg" alt="Smash Duplo" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Smash Burger</span>
+                    <h3 class="card-nome">Smash Duplo</h3>
+                    <p class="card-descricao">Pão, duas carne de 90g, cheddar cremoso, bacon e maionese.</p>
+                    <div class="card-preco">R$ 35,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(5)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="smash">
+                <div class="card-imagem-container">
+                    <img src="smash triplo.jpeg" alt="Smash Triplo" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Smash Burger</span>
+                    <h3 class="card-nome">Smash Triplo</h3>
+                    <p class="card-descricao">Pão, três carnes de 90g, bacon, cheddar cremoso e maionese.</p>
+                    <div class="card-preco">R$ 40,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(6)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="smash">
+                <div class="card-imagem-container">
+                    <img src="smash duplo catupiry.jpeg" alt="Smash Duplo Catupiry" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Smash Burger</span>
+                    <h3 class="card-nome">Smash Duplo Catupiry</h3>
+                    <p class="card-descricao">Pão, duas carne de 90g, catupiry cremoso, bacon e maionese.</p>
+                    <div class="card-preco">R$ 35,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(7)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <!-- GB Artesanal (8-12) -->
+            <div class="card-hamburguer" data-categoria="gb">
+                <div class="card-imagem-container">
+                    <img src="kids.jpeg" alt="GB Kids" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">GB Artesanal</span>
+                    <h3 class="card-nome">GB Kids</h3>
+                    <p class="card-descricao">Pão, carne de 150g, cheddar cremoso e maionese. Acompanha batata frita P</p>
+                    <div class="card-preco">R$ 28,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(8)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="gb">
+                <div class="card-imagem-container">
+                    <img src="gb salada.jpeg" alt="GB Salada" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">GB Artesanal</span>
+                    <h3 class="card-nome">GB Salada</h3>
+                    <p class="card-descricao">Pão, carne de 150g, calabresa, cheddar cremoso, maionese, alface, tomate. Acompanha batata frita P</p>
+                    <div class="card-preco">R$ 32,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(9)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="gb">
+                <div class="card-imagem-container">
+                    <img src="gb bacon.jpeg" alt="GB Bacon" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">GB Artesanal</span>
+                    <h3 class="card-nome">GB Bacon</h3>
+                    <p class="card-descricao">Pão, carne de 150g, bacon, ovo, cheddar e maionese. Acompanha batata frita P</p>
+                    <div class="card-preco">R$ 34,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(10)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="gb">
+                <div class="card-imagem-container">
+                    <img src="gb catupiry.jpeg" alt="GB Catupiry" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">GB Artesanal</span>
+                    <h3 class="card-nome">GB Catupiry</h3>
+                    <p class="card-descricao">Pão, carne de 150g, bacon, Catupiry, alface, tomate e maionese. Acompanha batata frita P</p>
+                    <div class="card-preco">R$ 33,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(11)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="gb">
+                <div class="card-imagem-container">
+                    <img src="gb duplo.jpeg" alt="GB Duplo" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">GB Artesanal</span>
+                    <h3 class="card-nome">GB Duplo</h3>
+                    <p class="card-descricao">Pão, duas carne de 150g, cheddar cremoso e maionese. Acompanha batata frita P</p>
+                    <div class="card-preco">R$ 39,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(12)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <!-- Hambúrguer Tradicional (13-16) -->
+            <div class="card-hamburguer" data-categoria="tradicional">
+                <div class="card-imagem-container">
+                    <img src="x-egg.jpeg" alt="X-Egg" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Tradicional</span>
+                    <h3 class="card-nome">X-Egg</h3>
+                    <p class="card-descricao">Pão, hambúrguer de boi 90g, presunto, mussarela, ovo, barbecue, maionese e ketchup.</p>
+                    <div class="card-preco">R$ 18,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(13)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="tradicional">
+                <div class="card-imagem-container">
+                    <img src="x-salada.jpeg" alt="X-Salada" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Tradicional</span>
+                    <h3 class="card-nome">X-Salada</h3>
+                    <p class="card-descricao">Pão, hambúrguer de boi 90g, presunto, mussarela, ovo, calabresa, barbecue, maionese, ketchup, alface e tomate.</p>
+                    <div class="card-preco">R$ 23,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(14)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="tradicional">
+                <div class="card-imagem-container">
+                    <img src="x-bacon.jpeg" alt="X-Bacon" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Tradicional</span>
+                    <h3 class="card-nome">X-Bacon</h3>
+                    <p class="card-descricao">Pão, hamburguer de boi 90g, presunto, mussarela, ovo, bacon, barbecue, maionese e ketchup.</p>
+                    <div class="card-preco">R$ 23,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(15)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="tradicional">
+                <div class="card-imagem-container">
+                    <img src="x-tudo.jpeg" alt="X-Tudão" class="card-imagem">
+                    <div class="imagem-placeholder">🍔</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Tradicional</span>
+                    <h3 class="card-nome">X-Tudão</h3>
+                    <p class="card-descricao">Pão, duas hambúrguer de boi 90g, presunto, mussarela, ovo, bacon, calabresa, alface, tomate, barbecue, maionese e ketchup.</p>
+                    <div class="card-preco">R$ 28,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(16)">Fazer Pedido</button>
+                </div>
+            </div>
+
+<!-- No seu HTML, atualize as imagens dos combos: -->
+
+<!-- Combo Casal -->
+<div class="card-hamburguer" data-categoria="combos">
+    <div class="card-imagem-container">
+        <img src="combo  casal.jpeg" alt="Combo Casal" class="card-imagem">
+        <div class="imagem-placeholder">📦</div>
+    </div>
+    <div class="card-info">
+        <span class="card-categoria">Combo</span>
+        <h3 class="card-nome">Combo Casal</h3>
+        <p class="card-descricao">2 deliciosos Smash cheddar + porção de batata frita, (cheddar, catupiry ou mussarela), bacon picado e calabresa.</p>
+        <div class="card-preco">R$ 90,00</div>
+        <button class="btn-pedir" onclick="abrirModal(17)">Fazer Pedido</button>
+    </div>
+</div>
+
+<!-- Combo Casal com Frango -->
+<div class="card-hamburguer" data-categoria="combos">
+    <div class="card-imagem-container">
+        <img src="combo casal e frango" alt="Combo Casal com Frango" class="card-imagem">
+        <div class="imagem-placeholder">📦</div>
+    </div>
+    <div class="card-info">
+        <span class="card-categoria">Combo</span>
+        <h3 class="card-nome">Combo Casal com Frango</h3>
+        <p class="card-descricao">2 deliciosos Smash cheddar + porção de batata frita, (cheddar, catupiry ou mussarela), bacon picado e calabresa e frango empanado.</p>
+        <div class="card-preco">R$ 110,00</div>
+        <button class="btn-pedir" onclick="abrirModal(18)">Fazer Pedido</button>
+    </div>
+</div>
+            <div class="card-hamburguer" data-categoria="combos">
+                <div class="card-imagem-container">
+                    <img src="combo 1.jpeg" alt="Combo 1 Artesanal" class="card-imagem">
+                    <div class="imagem-placeholder">📦</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Combo</span>
+                    <h3 class="card-nome">Combo 1 Artesanal</h3>
+                    <p class="card-descricao">2 smash simples + porção de batata frita, (cheddar, catupiry ou mussarela), bacon picado e calabresa.</p>
+                    <div class="card-preco">R$ 77,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(19)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="combos">
+                <div class="card-imagem-container">
+                    <img src="combo 2.jpeg" alt="Combo 2 Artesanal" class="card-imagem">
+                    <div class="imagem-placeholder">📦</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Combo</span>
+                    <h3 class="card-nome">Combo 2 Artesanal</h3>
+                    <p class="card-descricao">2 smash simples + porção de batata frita, (cheddar, catupiry ou mussarela), bacon picado e calabresa e frango empanado.</p>
+                    <div class="card-preco">R$ 97,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(20)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="combos">
+                <div class="card-imagem-container">
+                    <img src="combo3.jpeg" alt="Combo 3 Artesanal" class="card-imagem">
+                    <div class="imagem-placeholder">📦</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Combo</span>
+                    <h3 class="card-nome">Combo 3 Artesanal</h3>
+                    <p class="card-descricao">4 smash simples + porção de batata frita, (cheddar, catupiry ou mussarela), bacon picado e calabresa e frango empanado.</p>
+                    <div class="card-preco">R$ 139,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(21)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="combos">
+                <div class="card-imagem-container">
+                    <img src="monte sua batata.jpeg" alt="Porção de Batata" class="card-imagem">
+                    <div class="imagem-placeholder">📦</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Combo</span>
+                    <h3 class="card-nome">Porção de Batata</h3>
+                    <p class="card-descricao">Batata frita, (cheddar, catupiry ou mussarela), bacon picado e calabresa.</p>
+                    <div class="card-preco">R$ 40,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(22)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="combos">
+                <div class="card-imagem-container">
+                    <img src="porcao de batata.jpeg" alt="Porção de Batata com Frango" class="card-imagem">
+                    <div class="imagem-placeholder">📦</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Combo</span>
+                    <h3 class="card-nome">Porção de Batata com Frango</h3>
+                    <p class="card-descricao">Batata frita, (cheddar, catupiry ou mussarela), bacon e calabresa + frango empanado.</p>
+                    <div class="card-preco">R$ 60,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(23)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <!-- Bebidas (24-29) -->
+            <div class="card-hamburguer" data-categoria="bebidas">
+                <div class="card-imagem-container">
+                    <img src="mate couro.jpeg" alt="Mate Couro 1L" class="card-imagem">
+                    <div class="imagem-placeholder">🥤</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Bebida</span>
+                    <h3 class="card-nome">Mate Couro 1L</h3>
+                    <p class="card-descricao">Sabor guaraná 1 litro.</p>
+                    <div class="card-preco">R$ 7,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(24)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="bebidas">
+                <div class="card-imagem-container">
+                    <img src="guarana 2l.jpeg" alt="Guaraná 2L" class="card-imagem">
+                    <div class="imagem-placeholder">🥤</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Bebida</span>
+                    <h3 class="card-nome">Guaraná 2L</h3>
+                    <p class="card-descricao">Guaraná Antártica 2 litros.</p>
+                    <div class="card-preco">R$ 12,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(25)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="bebidas">
+                <div class="card-imagem-container">
+                    <img src="coca 2 l.jpeg" alt="Coca-Cola 2L" class="card-imagem">
+                    <div class="imagem-placeholder">🥤</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Bebida</span>
+                    <h3 class="card-nome">Coca-Cola 2L</h3>
+                    <p class="card-descricao">Coca-Cola 2 litros.</p>
+                    <div class="card-preco">R$ 15,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(26)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="bebidas">
+                <div class="card-imagem-container">
+                    <img src="coca lata.jpeg" alt="Coca-Cola Lata" class="card-imagem">
+                    <div class="imagem-placeholder">🥤</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Bebida</span>
+                    <h3 class="card-nome">Coca-Cola Lata</h3>
+                    <p class="card-descricao">Coca-Cola lata 350ml.</p>
+                    <div class="card-preco">R$ 5,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(27)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="bebidas">
+                <div class="card-imagem-container">
+                    <img src="guarana lata.jpeg" alt="Guaraná Antártica Lata" class="card-imagem">
+                    <div class="imagem-placeholder">🥤</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Bebida</span>
+                    <h3 class="card-nome">Guaraná Antártica Lata</h3>
+                    <p class="card-descricao">Guaraná Antártica lata 350ml.</p>
+                    <div class="card-preco">R$ 5,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(28)">Fazer Pedido</button>
+                </div>
+            </div>
+
+            <div class="card-hamburguer" data-categoria="bebidas">
+                <div class="card-imagem-container">
+                    <img src="agua.jpeg" alt="Água Mineral" class="card-imagem">
+                    <div class="imagem-placeholder">🥤</div>
+                </div>
+                <div class="card-info">
+                    <span class="card-categoria">Bebida</span>
+                    <h3 class="card-nome">Água Mineral</h3>
+                    <p class="card-descricao">Água mineral sem gás.</p>
+                    <div class="card-preco">R$ 3,00</div>
+                    <button class="btn-pedir" onclick="abrirModal(29)">Fazer Pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section class="sobre" id="sobre">
+        <div class="container sobre-container">
+            <div class="sobre-image">
+                <img src="logo1 - Copia.png" alt="GOOD BURGUER" class="sobre-img">
+            </div>
+            <div class="sobre-content">
+                <h2 class="section-title">Nossa História: Paixão pelo GOOD BURGUER</h2>
+                <p class="sobre-text">
+                    No <strong>GOOD BURGUER</strong>, acreditamos que a comida de verdade deve nos trazer conforto e alegria.
+                    Nascemos do desejo de resgatar o <strong>verdadeiro sabor da grelha</strong> em um hambúrguer 100% artesanal.
+                </p>
+                <p class="sobre-text">
+                    Nossos ingredientes são <strong>selecionados com rigor</strong>: carne fresca moída diariamente, pães macios feitos por padeiros locais e molhos exclusivos, criados com receitas de família.
+                </p>
+                <p class="sobre-text destaque-missao">
+                    <strong>Nossa Missão:</strong> Servir o melhor hambúrguer artesanal, com paixão em cada detalhe, e proporcionar uma experiência que você só encontra aqui, com gosto de feito em casa.
+                </p>
+                <a href="#cardapio" class="btn btn-primary btn-sobre">Ver Cardápio Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GOOD BURGUER</h3>
+                    <p>Hamburgueria Artesanal</p>
+                    <p>🍔 O sabor do que é bom de verdade</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>🕒 Horário: 19h às 23h</p>
+                    <p>Quarta a Domingo</p>
+                    <p>Av. Natalicio Jesus Carsalade 41, NOVA LIMA-MG</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/goodburgueerr/" class="social-icon">📷 Instagram</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Formas de Pagamento</h4>
+                    <p>💳 Cartão • 📱 PIX • 💵 Dinheiro</p>
+                    <div class="pagamento-info">
+                        <p>🛵 Delivery Disponível</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL PRODUTO -->
+    <div id="modal-produto" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <img id="modal-imagem" src="" alt="" class="modal-imagem">
+                <h2 id="modal-nome" class="modal-nome"></h2>
+                <p id="modal-descricao" class="modal-descricao"></p>
+                
+                <!-- SELEÇÃO DE QUEIJO -->
+                <div id="selecao-queijo-batata" class="selecao-queijo-batata" style="display: none;">
+                    <h5>🧀 Escolha o queijo:</h5>
+                    <div class="botoes-queijo">
+                        <button class="btn-queijo" data-queijo="mussarela">Mussarela</button>
+                        <button class="btn-queijo" data-queijo="cheddar">Cheddar</button>
+                        <button class="btn-queijo" data-queijo="catupiry">Catupiry</button>
+                    </div>
+                </div>
+
+                <!-- PREÇO E QUANTIDADE -->
+                <div class="modal-preco-container">
+                    <div class="modal-preco" id="modal-preco">R$ 0,00</div>
+                    <div class="quantidade-container">
+                        <button id="decrementar" class="btn-quantidade">-</button>
+                        <span id="quantidade" class="quantidade">1</span>
+                        <button id="incrementar" class="btn-quantidade">+</button>
+                    </div>
+                </div>
+
+                <!-- OBSERVAÇÕES -->
+                <div class="observacao-produto">
+                    <h5>📝 Observações:</h5>
+                    <textarea id="observacao-produto" class="input-observacao" placeholder="Sem cebola, ponto da carne, maionese à parte..."></textarea>
+                    <div class="contador-caracteres">
+                        <span id="contador-caracteres">0</span>/200 caracteres
+                    </div>
+                </div>
+
+                <!-- BOTÃO ADICIONAR PEDIDO -->
+                <button id="btn-pedido-modal" class="btn-adicionar-pedido">
+                    🛒 ADICIONAR PEDIDO AO CARRINHO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CARRINHO COMPLETO -->
+    <div id="modal-carrinho" class="modal carrinho-modal">
+        <div class="modal-content">
+            <span class="close-carrinho">&times;</span>
+            <h2>🛒 Seu Carrinho</h2>
+            
+            <div id="itens-carrinho" class="itens-carrinho"></div>
+            
+            <div class="carrinho-total">
+                <div class="total-item">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="total-item">
+                    <span>Taxa de Entrega:</span>
+                    <span id="taxa-entrega">R$ 5,00</span>
+                </div>
+                <div class="total-item total-geral">
+                    <span>Total:</span>
+                    <span id="total-geral">R$ 0,00</span>
+                    <!-- Dentro do modal do carrinho, na seção .botoes-finalizacao -->
+                    <div class="botoes-finalizacao">
+                    <button class="btn-pix" onclick="finalizarComPix()">💰 Pagar com PIX</button>
+                    <button class="btn-whatsapp" onclick="finalizarPedidoWhatsApp()">💬 Finalizar via WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FORMULÁRIO DE ENTREGA -->
+            <div class="form-entrega">
+                <h3>📋 Informações de Entrega</h3>
+                <div class="form-grid">
+                    <input type="text" id="nome-cliente" class="form-input" placeholder="Seu nome completo *" required>
+                    <input type="tel" id="telefone" class="form-input" placeholder="Telefone com DDD *" required>
+                    <input type="text" id="endereco" class="form-input" placeholder="Endereço completo *" required>
+                    <input type="text" id="cidade" class="form-input" placeholder="Cidade *" required>
+                </div>
+                
+                <!-- FORMAS DE PAGAMENTO -->
+                <div class="forma-pagamento">
+                    <h3>💳 Forma de Pagamento</h3>
+                    <div class="opcoes-pagamento">
+                        <label class="opcao-pagamento">
+                            <input type="radio" name="forma-pagamento" value="cartao">
+                            <span class="checkmark"></span>
+                            <span class="opcao-texto">💳 Cartão</span>
+                        </label>
+                        <label class="opcao-pagamento">
+                            <input type="radio" name="forma-pagamento" value="dinheiro">
+                            <span class="checkmark"></span>
+                            <span class="opcao-texto">💵 Dinheiro</span>
+                        </label>
+                        <label class="opcao-pagamento">
+                            <input type="radio" name="forma-pagamento" value="pix">
+                            <span class="checkmark"></span>
+                            <span class="opcao-texto">📱 PIX</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGAMENTO PIX COM COMPROVANTE -->
+            <div id="pagamento-pix" class="pagamento-pix">
+                <!-- Conteúdo será inserido via JavaScript -->
+            </div>
+
+            <!-- BOTÕES DE FINALIZAÇÃO -->
+            <div class="botoes-finalizacao">
+                <button class="btn-finalizar btn-pix" onclick="finalizarComPix()">
+                    📱 Pagar com PIX
+                </button>
+                <button class="btn-finalizar btn-whatsapp" onclick="finalizarComWhatsApp()">
+                    💬 Finalizar no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
